@@ -3,8 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const multer = require('multer');
-const fs = require('fs');
-const crypto = require('crypto');
+const cloudinary = require('cloudinary').v2;
 const mongoose = require('mongoose');
 
 const Item = require('../models/Item');
@@ -36,28 +35,27 @@ const escapeRegex = (value) => {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 };
 
-// Disk cleanup is retained for backward compatibility with any
-// middleware that may still provide a disk-backed file object.
-const removeUploadedFile = async (file) => {
-  if (!file || !file.path) return;
+// Configure the Cloudinary SDK from Render environment variables.
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true
+});
 
-  try {
-    await fs.promises.unlink(file.path);
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      console.error('Uploaded file cleanup failed:', error.message);
-    }
-  }
-};
-
-// Persist the validated in-memory image to Cloudinary.
-// Cloudinary credentials are optional at startup, but required when a user
-// uploads an image. Text-only reports can still be submitted.
+// Persist item photos outside Render's ephemeral application filesystem.
 const uploadImageToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
     if (!file || !file.buffer) return resolve(null);
 
-    const cloudinary = require('cloudinary').v2;
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      return reject(new Error('Cloudinary image storage is not configured.'));
+    }
+
     const stream = cloudinary.uploader.upload_stream(
       {
         folder: 'campus-connect/items',
@@ -66,6 +64,9 @@ const uploadImageToCloudinary = (file) => {
       },
       (error, result) => {
         if (error) return reject(error);
+        if (!result || !result.secure_url) {
+          return reject(new Error('Cloudinary did not return a secure image URL.'));
+        }
         resolve(result.secure_url);
       }
     );
@@ -165,8 +166,6 @@ router.post(
     try {
       // Only student and admin accounts may report items.
       if (!['student', 'admin'].includes(req.user.role)) {
-        await removeUploadedFile(req.file);
-
         return res.status(403).json({
           success: false,
           message: 'You are not authorized to report items.'
@@ -196,8 +195,6 @@ router.post(
         !type.trim() ||
         !location.trim()
       ) {
-        await removeUploadedFile(req.file);
-
         return res.status(400).json({
           success: false,
           message: 'Please provide all required fields.'
@@ -215,8 +212,6 @@ router.post(
         cleanDescription.length > 2000 ||
         cleanLocation.length > 200
       ) {
-        await removeUploadedFile(req.file);
-
         return res.status(400).json({
           success: false,
           message: 'Please check the length of the item name, description, and location.'
@@ -224,8 +219,6 @@ router.post(
       }
 
       if (!ALLOWED_CATEGORIES.includes(category)) {
-        await removeUploadedFile(req.file);
-
         return res.status(400).json({
           success: false,
           message: 'Please select a valid item category.'
@@ -233,8 +226,6 @@ router.post(
       }
 
       if (!ALLOWED_TYPES.includes(type)) {
-        await removeUploadedFile(req.file);
-
         return res.status(400).json({
           success: false,
           message: 'Type must be either lost or found.'
@@ -248,8 +239,6 @@ router.post(
           contactInfo.trim().length > 200
         )
       ) {
-        await removeUploadedFile(req.file);
-
         return res.status(400).json({
           success: false,
           message: 'Contact information must not exceed 200 characters.'
@@ -261,9 +250,7 @@ router.post(
 
       if (dateReported !== undefined && dateReported !== '') {
         if (typeof dateReported !== 'string' || isNaN(Date.parse(dateReported))) {
-          await removeUploadedFile(req.file);
-
-          return res.status(400).json({
+            return res.status(400).json({
             success: false,
             message: 'Please provide a valid report date.'
           });
@@ -272,9 +259,7 @@ router.post(
         reportedDate = new Date(dateReported);
 
         if (reportedDate > new Date()) {
-          await removeUploadedFile(req.file);
-
-          return res.status(400).json({
+            return res.status(400).json({
             success: false,
             message: 'Report date cannot be in the future.'
           });
@@ -289,9 +274,7 @@ router.post(
         );
 
         if (!validSignature) {
-          await removeUploadedFile(req.file);
-
-          return res.status(400).json({
+            return res.status(400).json({
             success: false,
             message: 'The uploaded file is not a valid JPEG, PNG, or WebP image.'
           });
@@ -332,8 +315,6 @@ router.post(
       });
 
     } catch (error) {
-      await removeUploadedFile(req.file);
-
       console.error('Report Item Error:', error);
 
       if (error.name === 'ValidationError') {
