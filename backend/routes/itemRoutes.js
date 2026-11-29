@@ -333,6 +333,75 @@ router.post(
 );
 
 
+// @route   PUT /api/items/:id/image
+// @desc    Replace or add an existing item's photo
+// @access  Private (Admin only)
+router.put('/:id/image', authMiddleware, uploadItemImage, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Administrator privileges required.'
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid item ID.'
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please attach an image using the form field named image.'
+      });
+    }
+
+    if (!hasValidImageBuffer(req.file.buffer, req.file.mimetype)) {
+      return res.status(400).json({
+        success: false,
+        message: 'The uploaded file is not a valid JPEG, PNG, or WebP image.'
+      });
+    }
+
+    const item = await Item.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({
+        success: false,
+        message: 'Reported item not found.'
+      });
+    }
+
+    const imageUrl = await uploadImageToCloudinary(req.file);
+
+    if (!imageUrl) {
+      return res.status(502).json({
+        success: false,
+        message: 'Image storage did not return a valid URL.'
+      });
+    }
+
+    item.image = imageUrl;
+    await item.save();
+
+    return res.json({
+      success: true,
+      message: 'Item photo updated successfully.',
+      item
+    });
+  } catch (error) {
+    console.error('Update Item Image Error:', error.message);
+    return res.status(502).json({
+      success: false,
+      message: 'Unable to update the item photo. Please check Cloudinary configuration and try again.'
+    });
+  }
+});
+
+
 // @route   GET /api/items/browse
 // @desc    Browse approved items
 // @access  Public
