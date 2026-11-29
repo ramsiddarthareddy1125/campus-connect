@@ -1,0 +1,353 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fc">
+
+  <title>Report an Item | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img
+            src="assets/logo-placeholder.svg"
+            alt="Campus Connect Logo"
+            class="brand-logo"
+          >
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse Items</a></li>
+          <li><a href="report.html" class="active">Report Item</a></li>
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="my-reports.html">My Reports</a></li>
+          <li><a href="my-claims.html">My Claims</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content report-page">
+    <div class="container report-container">
+
+      <div class="page-back-wrapper">
+        <a href="student-dashboard.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Back to Dashboard
+        </a>
+      </div>
+
+      <section class="report-intro">
+        <span class="report-eyebrow">CAMPUS LOST &amp; FOUND</span>
+
+        <h2>Report an Item</h2>
+
+        <p>
+          Help reunite lost belongings with their owners by providing accurate
+          information about the item.
+        </p>
+      </section>
+
+      <section class="card report-card">
+
+        <div class="report-card-header">
+          <div class="report-card-icon">
+            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+          </div>
+
+          <div>
+            <h3 id="formHeading">Report an Item</h3>
+            <p>Complete the details below to submit your report.</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <div id="reportAlert" aria-live="polite"></div>
+
+          <form
+            id="reportItemForm"
+            enctype="multipart/form-data"
+          >
+
+            <!-- Lost or Found Selection -->
+
+            <div class="form-group">
+              <label class="form-label required">
+                What are you reporting?
+              </label>
+
+              <div class="report-type-options">
+
+                <label class="report-type-option selected" id="labelTypeLost">
+                  <input
+                    type="radio"
+                    name="type"
+                    value="lost"
+                    id="typeLost"
+                    checked
+                  >
+
+                  <span class="report-type-icon lost-icon">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  </span>
+
+                  <span class="report-type-content">
+                    <strong>I Lost Something</strong>
+                    <small>Report a missing personal item</small>
+                  </span>
+                </label>
+
+                <label class="report-type-option" id="labelTypeFound">
+                  <input
+                    type="radio"
+                    name="type"
+                    value="found"
+                    id="typeFound"
+                  >
+
+                  <span class="report-type-icon found-icon">
+                    <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+                  </span>
+
+                  <span class="report-type-content">
+                    <strong>I Found Something</strong>
+                    <small>Report an item discovered on campus</small>
+                  </span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Item Name -->
+
+            <div class="form-group">
+              <label for="itemName" class="form-label required">
+                Item Name / Title
+              </label>
+
+              <input
+                type="text"
+                id="itemName"
+                name="itemName"
+                class="form-control"
+                placeholder="e.g. Blue Dell Laptop Charger"
+                required
+                maxlength="100"
+              >
+            </div>
+
+            <!-- Category and Date -->
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label for="category" class="form-label required">
+                  Category
+                </label>
+
+                <select
+                  id="category"
+                  name="category"
+                  class="form-control"
+                  required
+                >
+                  <option value="">Select a Category</option>
+                  <option value="Electronics">Electronics (Phones, Chargers, Laptops)</option>
+                  <option value="Books & Stationery">Books &amp; Stationery</option>
+                  <option value="ID Cards & Keys">ID Cards &amp; Keys</option>
+                  <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                  <option value="Clothing & Accessories">Clothing &amp; Accessories</option>
+                  <option value="Personal Essentials">Personal Essentials (Bottles, Umbrellas)</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="dateReported"
+                  class="form-label required"
+                  id="dateLabel"
+                >
+                  Date Lost / Found
+                </label>
+
+                <input
+                  type="date"
+                  id="dateReported"
+                  name="dateReported"
+                  class="form-control"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <!-- Location -->
+
+            <div class="form-group">
+              <label
+                for="location"
+                class="form-label required"
+                id="locationLabel"
+              >
+                Campus Location
+              </label>
+
+              <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-control"
+                placeholder="e.g. Science Complex, Room 204"
+                required
+                maxlength="200"
+              >
+
+              <span class="form-text">
+                Specify the building, floor, room or landmark.
+              </span>
+            </div>
+
+            <!-- Description -->
+
+            <div class="form-group">
+              <label for="description" class="form-label required">
+                Detailed Description
+              </label>
+
+              <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                placeholder="Describe the colour, brand, stickers, scratches or other identifying details..."
+                required
+                rows="5"
+                maxlength="2000"
+              ></textarea>
+
+              <span class="form-text">
+                Include identifying details that can help verify ownership.
+              </span>
+            </div>
+
+            <!-- Contact Information -->
+
+            <div class="form-group">
+              <label for="contactInfo" class="form-label">
+                Contact / Recovery Information
+              </label>
+
+              <input
+                type="text"
+                id="contactInfo"
+                name="contactInfo"
+                class="form-control"
+                placeholder="Optional phone number or hostel room details"
+                maxlength="150"
+              >
+
+              <span class="form-text">
+                This information is intended for administrator-assisted recovery.
+              </span>
+            </div>
+
+            <!-- Image Upload -->
+
+            <div class="form-group">
+              <label for="image" class="form-label">
+                Photograph
+                <span class="optional-label">(Recommended)</span>
+              </label>
+
+              <div class="report-upload-area">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+
+                <strong>Upload an item photograph</strong>
+
+                <span>JPG, PNG or WebP · Maximum 5MB</span>
+
+                <input
+                  type="file"
+                  id="image"
+                  name="image"
+                  class="form-control"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+              </div>
+
+              <div
+                id="imagePreviewContainer"
+                class="report-image-preview"
+                style="display: none;"
+              >
+                <img
+                  id="imagePreview"
+                  src=""
+                  alt="Item Preview"
+                >
+              </div>
+            </div>
+
+            <!-- Submit -->
+
+            <button
+              type="submit"
+              id="submitBtn"
+              class="btn btn-primary btn-lg report-submit-btn"
+            >
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Submit Item Report
+            </button>
+
+          </form>
+        </div>
+
+        <div class="report-card-footer">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+          All submissions are subject to university administrator review
+          before public listing.
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/report.js"></script>
+
+</body>
+</html>
+```

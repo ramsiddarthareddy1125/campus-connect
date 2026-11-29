@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Claims & Handover | Campus Connect Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" style="border-bottom: 2px solid var(--primary-navy);">
+    <div class="container">
+      <nav class="navbar">
+        <a href="admin-dashboard.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Emblem" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect <span style="font-size: 11px; background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 3px; font-weight: 700; vertical-align: middle; margin-left: 6px;">ADMIN</span></h1>
+            <span>University Administration Control Panel</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> Overview</a></li>
+          <li><a href="admin-items.html"><i class="fa-solid fa-list-check"></i> Manage Reports</a></li>
+          <li><a href="admin-claims.html" class="active"><i class="fa-solid fa-hand-holding-dollar"></i> Claims &amp; Handover</a></li>
+          <li><a href="browse.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Public Registry</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      
+      <div style="margin-bottom: 20px;">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 4px;">Ownership Claims &amp; Physical Handover</h2>
+        <p class="section-subtitle" style="text-align: left;">Verify student claims against reported items, approve valid ownership, and execute handover records.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-body" style="padding: 16px 20px;">
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <label for="claimFilterStatus" class="form-label" style="margin-bottom: 0;">Claim Status Filter:</label>
+            <select id="claimFilterStatus" class="form-control" style="width: auto;">
+              <option value="all">All Claims</option>
+              <option value="pending" selected>Pending Review</option>
+              <option value="approved">Approved (Pending Handover)</option>
+              <option value="received">Handed Over (Received)</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminClaimActionAlert"></div>
+
+      <!-- Claims Table -->
+      <div class="card">
+        <div class="card-body" style="padding: 0;">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Target Item</th>
+                  <th>Claimant Student</th>
+                  <th>Proof of Ownership Statement</th>
+                  <th>Claim Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminClaimsTableBody">
+                <tr>
+                  <td colspan="6" class="empty-state">
+                    <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                    <p class="empty-state-text">Loading claims records...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Claim Review Modal -->
+  <div class="modal-overlay" id="claimModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Evaluate Ownership Claim</h3>
+        <button class="modal-close" onclick="closeClaimModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="claimModalAlert"></div>
+        <div id="claimModalDetails" style="margin-bottom: 16px;"></div>
+
+        <div class="form-group">
+          <label for="adminClaimResponse" class="form-label">Response to Claimant</label>
+          <textarea id="adminClaimResponse" class="form-control" rows="3" placeholder="Provide instructions for in-person item pickup (e.g. Please bring your Student ID card to Security Desk Room 101 between 9AM-4PM) or reason for rejection."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeClaimModal()">Cancel</button>
+        <button class="btn btn-danger" id="modalClaimRejectBtn"><i class="fa-solid fa-ban"></i> Reject Claim</button>
+        <button class="btn btn-primary" id="modalClaimApproveBtn"><i class="fa-solid fa-circle-check"></i> Approve Claim</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin-claims.js"></script>
+</body>
+</html>

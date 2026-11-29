@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Campus Connect Logo" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="browse.html">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+          <li><a href="my-reports.html">My Reports</a></li>
+          <li><a href="my-claims.html">My Claims</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Welcome Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main);" id="studentGreeting">Welcome Back!</h2>
+          <p style="font-size: 13px; color: var(--text-muted);" id="studentSubtext">Here is a summary of your reported items and active claims.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="report.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Submit New Report</a>
+          <a href="browse.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-magnifying-glass"></i> Browse Items</a>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class="fa-solid fa-file-lines"></i></div>
+          <div>
+            <div class="stat-value" id="statTotalReports">0</div>
+            <div class="stat-label">Total Reports</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber"><i class="fa-solid fa-circle-question"></i></div>
+          <div>
+            <div class="stat-value" id="statLostReports">0</div>
+            <div class="stat-label">Lost Items</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <div>
+            <div class="stat-value" id="statFoundReports">0</div>
+            <div class="stat-label">Found Items</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div>
+            <div class="stat-value" id="statPendingClaims">0</div>
+            <div class="stat-label">Pending Claims</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <div class="stat-value" id="statApprovedClaims">0</div>
+            <div class="stat-label">Approved Claims</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+        <!-- Recent Reports Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Your Recently Submitted Reports</h3>
+            <a href="my-reports.html" class="btn btn-outline btn-sm">View All Reports &rarr;</a>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentReportsTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                      <p class="empty-state-text">Loading reports...</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Claims Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Your Recent Ownership Claims</h3>
+            <a href="my-claims.html" class="btn btn-outline btn-sm">View All Claims &rarr;</a>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Claimed Item</th>
+                    <th>Category</th>
+                    <th>Date Claimed</th>
+                    <th>Claim Status</th>
+                    <th>Handover Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentClaimsTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">
+                      <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                      <p class="empty-state-text">Loading claims...</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/student-dashboard.js"></script>
+</body>
+</html>

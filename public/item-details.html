@@ -1,0 +1,189 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25243a">
+
+  <title>Item Details | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img
+            src="assets/logo-placeholder.svg"
+            alt="Campus Connect Logo"
+            class="brand-logo"
+          >
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html" class="active">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+
+          <li class="student-only" style="display:none;">
+            <a href="student-dashboard.html">Dashboard</a>
+          </li>
+
+          <li class="student-only" style="display:none;">
+            <a href="my-reports.html">My Reports</a>
+          </li>
+
+          <li class="student-only" style="display:none;">
+            <a href="my-claims.html">My Claims</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container item-details-container">
+
+      <!-- Back Navigation -->
+      <div class="page-back-wrapper">
+        <a href="browse.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Browse Items
+        </a>
+      </div>
+
+      <!-- Item Alerts -->
+      <div id="itemDetailAlert" aria-live="polite"></div>
+
+      <!-- Item Details Card -->
+      <section class="card" id="itemDetailCard">
+        <div class="card-body">
+
+          <div id="itemDetailContent" class="item-detail-layout">
+
+            <!-- Dynamic item content injected through claims.js -->
+
+            <div class="empty-state item-detail-loading">
+              <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+
+              <p class="empty-state-text">
+                Loading item records...
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Ownership Claim Section -->
+      <section
+        class="card"
+        id="claimSection"
+        style="margin-top: 24px; display: none;"
+      >
+
+        <div class="card-header">
+          <h3 class="card-title">
+            <i class="fa-solid fa-hand-holding-hand"></i>
+            Submit Ownership Claim
+          </h3>
+        </div>
+
+        <div class="card-body">
+
+          <div id="claimAlert" aria-live="polite"></div>
+
+          <div class="claim-instructions">
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <p>
+              To prevent false claims and protect students' property,
+              please explain why you believe this item is yours.
+
+              Provide specific identifying details not clearly visible
+              in the photograph, such as lock-screen wallpaper,
+              serial numbers, contents in pockets, exact brand or model
+              labels, or scratches.
+            </p>
+          </div>
+
+          <form id="claimForm">
+
+            <input type="hidden" id="claimItemId">
+
+            <div class="form-group">
+
+              <label
+                for="explanation"
+                class="form-label required"
+              >
+                Proof of Ownership / Identifying Details
+              </label>
+
+              <textarea
+                id="explanation"
+                class="form-control"
+                rows="4"
+                placeholder="Describe specific proof such as wallpaper, unique stickers, bag contents, student ID attached, or internal marks..."
+                required
+                minlength="15"
+              ></textarea>
+
+              <span class="form-text">
+                Minimum 15 characters. This statement is directly
+                reviewed by Campus Security before handover.
+              </span>
+
+            </div>
+
+            <button
+              type="submit"
+              id="claimSubmitBtn"
+              class="btn btn-primary"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              Submit Claim Request
+            </button>
+
+          </form>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/claims.js"></script>
+
+</body>
+</html>
+```

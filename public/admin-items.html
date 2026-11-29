@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Item Reports | Campus Connect Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" style="border-bottom: 2px solid var(--primary-navy);">
+    <div class="container">
+      <nav class="navbar">
+        <a href="admin-dashboard.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Emblem" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect <span style="font-size: 11px; background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 3px; font-weight: 700; vertical-align: middle; margin-left: 6px;">ADMIN</span></h1>
+            <span>University Administration Control Panel</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> Overview</a></li>
+          <li><a href="admin-items.html" class="active"><i class="fa-solid fa-list-check"></i> Manage Reports</a></li>
+          <li><a href="admin-claims.html"><i class="fa-solid fa-hand-holding-dollar"></i> Claims &amp; Handover</a></li>
+          <li><a href="browse.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Public Registry</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      
+      <div style="margin-bottom: 20px;">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 4px;">Item Submissions Management</h2>
+        <p class="section-subtitle" style="text-align: left;">Review, approve, or reject student lost &amp; found reports before they enter the public directory.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-body" style="padding: 16px 20px;">
+          <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+            <div>
+              <label for="filterStatus" class="form-label" style="margin-bottom: 4px;">Status Filter:</label>
+              <select id="filterStatus" class="form-control" style="width: auto; display: inline-block;">
+                <option value="all">All Statuses</option>
+                <option value="pending" selected>Pending Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="returned">Returned</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterType" class="form-label" style="margin-bottom: 4px;">Type Filter:</label>
+              <select id="filterType" class="form-control" style="width: auto; display: inline-block;">
+                <option value="all" selected>All Types</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Table -->
+      <div class="card">
+        <div class="card-body" style="padding: 0;">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Item Details</th>
+                  <th>Type &amp; Category</th>
+                  <th>Location &amp; Date</th>
+                  <th>Reported By</th>
+                  <th>Current Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminReportsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                    <p class="empty-state-text">Loading reports...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Review Modal -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Review Item Report</h3>
+        <button class="modal-close" onclick="closeReviewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalAlert"></div>
+        <div id="modalItemSummary" style="margin-bottom: 16px;"></div>
+
+        <div class="form-group">
+          <label for="adminNotes" class="form-label">Administrative Notes / Feedback</label>
+          <textarea id="adminNotes" class="form-control" rows="3" placeholder="Provide note or reason (e.g. Verified at Security Office, or Missing required details)"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeReviewModal()">Cancel</button>
+        <button class="btn btn-danger" id="modalRejectBtn"><i class="fa-solid fa-xmark"></i> Reject Report</button>
+        <button class="btn btn-primary" id="modalApproveBtn"><i class="fa-solid fa-check"></i> Approve Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin-items.js"></script>
+</body>
+</html>

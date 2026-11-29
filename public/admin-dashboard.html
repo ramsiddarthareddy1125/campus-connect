@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" style="border-bottom: 2px solid var(--primary-navy);">
+    <div class="container">
+      <nav class="navbar">
+        <a href="admin-dashboard.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Emblem" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect <span style="font-size: 11px; background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 3px; font-weight: 700; vertical-align: middle; margin-left: 6px;">ADMIN</span></h1>
+            <span>University Administration Control Panel</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="admin-dashboard.html" class="active"><i class="fa-solid fa-gauge"></i> Overview</a></li>
+          <li><a href="admin-items.html"><i class="fa-solid fa-list-check"></i> Manage Reports</a></li>
+          <li><a href="admin-claims.html"><i class="fa-solid fa-hand-holding-dollar"></i> Claims &amp; Handover</a></li>
+          <li><a href="browse.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Public Registry</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Welcome & Alert -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main);" id="adminGreeting">Security Operations Center</h2>
+          <p style="font-size: 13px; color: var(--text-muted);">Manage campus item reports, verify claims, and coordinate physical property handovers.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="admin-items.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-clipboard-check"></i> Review Pending Reports</a>
+          <a href="admin-claims.html" class="btn btn-accent btn-sm"><i class="fa-solid fa-handshake"></i> Pending Claims</a>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon amber"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <div class="stat-value" id="statPendingReports">0</div>
+            <div class="stat-label">Pending Reports</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-file-signature"></i></div>
+          <div>
+            <div class="stat-value" id="statPendingClaims">0</div>
+            <div class="stat-label">Pending Claims</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+          <div>
+            <div class="stat-value" id="statApprovedClaims">0</div>
+            <div class="stat-label">Approved Claims</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fa-solid fa-boxes-packing"></i></div>
+          <div>
+            <div class="stat-value" id="statReturnedItems">0</div>
+            <div class="stat-label">Handed Over / Returned</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon navy"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div class="stat-value" id="statTotalStudents">0</div>
+            <div class="stat-label">Students Registered</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Sections -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        
+        <!-- Recent Submissions -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Item Submissions</h3>
+            <a href="admin-items.html" class="btn btn-outline btn-sm">Manage All &rarr;</a>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Reporter</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAdminReports">
+                  <tr><td colspan="4" class="empty-state">Loading reports...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Claim Inquiries -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Ownership Claims</h3>
+            <a href="admin-claims.html" class="btn btn-outline btn-sm">Review All &rarr;</a>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Claimant</th>
+                    <th>Item</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAdminClaims">
+                  <tr><td colspan="3" class="empty-state">Loading claims...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

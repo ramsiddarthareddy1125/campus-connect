@@ -1,0 +1,175 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Student Registration | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Campus Connect Logo" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">
+            Existing User? Sign In
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content register-page">
+    <div class="container register-container">
+
+      <div class="page-back-wrapper">
+        <a href="index.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Home
+        </a>
+      </div>
+
+      <section class="card register-card">
+
+        <div class="card-header register-card-header">
+          <div>
+            <h2 class="card-title">Student Registration</h2>
+            <p class="register-subtitle">
+              Create your profile to report items and submit ownership claims.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div id="registerAlert" aria-live="polite"></div>
+
+          <form id="registerForm">
+
+            <div class="form-group">
+              <label for="name" class="form-label required">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control"
+                placeholder="e.g. Alex Johnson"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label for="email" class="form-label required">University Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="student@university.edu"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="studentId" class="form-label required">Student ID Number</label>
+                <input
+                  type="text"
+                  id="studentId"
+                  class="form-control"
+                  placeholder="e.g. STU-2026-891"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="department" class="form-label required">
+                Academic Department
+              </label>
+
+              <select id="department" class="form-control" required>
+                <option value="">Select your Department</option>
+                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                <option value="Electrical & Electronics Engineering">Electrical &amp; Electronics Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil & Environmental Engineering">Civil &amp; Environmental Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="BioSciences & Medicine">BioSciences &amp; Medicine</option>
+                <option value="Arts, Humanities & Law">Arts, Humanities &amp; Law</option>
+                <option value="Physics, Math & Chemistry">Physics, Math &amp; Chemistry</option>
+                <option value="Other Department">Other Department</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label for="password" class="form-label required">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Min. 6 characters"
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label required">
+                  Confirm Password
+                </label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary register-submit-btn">
+              <i class="fa-solid fa-user-plus"></i>
+              Complete Registration
+            </button>
+
+          </form>
+        </div>
+
+        <div class="card-footer register-card-footer">
+          Already have an account?
+          <a href="login.html">Sign in here</a>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+
+</body>
+</html>
+```

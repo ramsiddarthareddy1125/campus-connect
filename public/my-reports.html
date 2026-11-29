@@ -1,0 +1,144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fc">
+
+  <title>My Reports | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img
+            src="assets/logo-placeholder.svg"
+            alt="Campus Connect Logo"
+            class="brand-logo"
+          >
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="browse.html">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+          <li><a href="my-reports.html" class="active">My Reports</a></li>
+          <li><a href="my-claims.html">My Claims</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content my-reports-page">
+    <div class="container">
+
+      <div class="page-back-wrapper">
+        <a href="student-dashboard.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Back to Dashboard
+        </a>
+      </div>
+
+      <section class="my-reports-header">
+
+        <div>
+          <span class="my-reports-eyebrow">STUDENT PORTAL</span>
+
+          <h2 class="section-title">
+            My Submitted Reports
+          </h2>
+
+          <p class="section-subtitle">
+            Track the approval and return status of items you have reported.
+          </p>
+        </div>
+
+        <a href="report.html" class="btn btn-primary my-reports-new-btn">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          Submit New Report
+        </a>
+
+      </section>
+
+      <section class="card my-reports-card">
+
+        <div class="my-reports-card-header">
+          <div>
+            <h3>Report History</h3>
+            <p>Review the details and current status of your reported items.</p>
+          </div>
+
+          <span class="my-reports-card-icon">
+            <i class="fa-solid fa-file-circle-check" aria-hidden="true"></i>
+          </span>
+        </div>
+
+        <div class="card-body my-reports-card-body">
+          <div class="table-responsive">
+
+            <table class="table my-reports-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item Photograph</th>
+                  <th scope="col">Item Name</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Campus Location</th>
+                  <th scope="col">Date Reported</th>
+                  <th scope="col">Review Status</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+
+              <tbody id="myReportsTableBody">
+                <tr>
+                  <td colspan="8" class="empty-state">
+                    <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                    <p class="empty-state-text">Loading your reports...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/student-dashboard.js"></script>
+
+</body>
+</html>
+```

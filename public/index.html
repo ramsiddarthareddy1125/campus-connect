@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | University Lost & Found Management Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Campus Connect Emblem" class="brand-logo">
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="browse.html">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+          <li class="student-only" style="display:none;"><a href="student-dashboard.html">Dashboard</a></li>
+          <li class="student-only" style="display:none;"><a href="my-reports.html">My Reports</a></li>
+          <li class="student-only" style="display:none;"><a href="my-claims.html">My Claims</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection">
+          <!-- Populated by main.js based on auth state -->
+          <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tag"><i class="fa-solid fa-building-columns"></i> Official Campus Utility</span>
+        <h1 class="hero-title">Misplaced something on campus? We'll help you recover it.</h1>
+        <p class="hero-subtitle">
+          Campus Connect is our university's centralized lost and found management platform. 
+          Report lost property, submit found items, or claim belongings verified through campus security.
+        </p>
+        <div class="hero-actions">
+          <a href="report.html?type=lost" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-magnifying-glass"></i> Report Lost Item
+          </a>
+          <a href="report.html?type=found" class="btn btn-accent btn-lg">
+            <i class="fa-solid fa-hand-holding-heart"></i> Report Found Item
+          </a>
+          <a href="browse.html" class="btn btn-outline btn-lg">
+            <i class="fa-solid fa-boxes-stacked"></i> Browse Items
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Key Statistics -->
+      <section style="margin-bottom: 50px;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="stat-value" id="statReturned">0</div>
+              <div class="stat-label">Items Returned</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="fa-solid fa-box-open"></i></div>
+            <div>
+              <div class="stat-value" id="statFound">0</div>
+              <div class="stat-label">Verified Found Items</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+              <div class="stat-value" id="statLost">0</div>
+              <div class="stat-label">Active Lost Reports</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon navy"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="stat-value" id="statStudents">0</div>
+              <div class="stat-label">Registered Students</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Reported Items -->
+      <section style="margin-bottom: 60px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+          <div>
+            <h2 class="section-title" style="text-align: left; margin-bottom: 4px;">Recently Reported Items</h2>
+            <p class="section-subtitle" style="text-align: left;">Approved items waiting for rightful claims</p>
+          </div>
+          <a href="browse.html" class="btn btn-outline btn-sm">View All Items &rarr;</a>
+        </div>
+
+        <div class="items-grid" id="recentItemsContainer">
+          <!-- Populated dynamically via JS -->
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <i class="fa-solid fa-circle-notch fa-spin empty-state-icon"></i>
+            <p class="empty-state-text">Loading recent campus items...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section style="margin-bottom: 60px;">
+        <div class="section-title-wrap">
+          <h2 class="section-title">How Campus Connect Works</h2>
+          <p class="section-subtitle">A verified, transparent process ensuring items return to their genuine owners</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <h3>Report Item</h3>
+            <p>Students submit reports for lost belongings or items found across lecture halls, labs, and campus grounds.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <h3>Admin Verification</h3>
+            <p>University administrators review report details and verify found items before publishing them to the public registry.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <h3>Claim &amp; Handover</h3>
+            <p>Owners submit identifying proof. Once validated, administrators facilitate official in-person handover.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- University Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Campus Connect</h2>
+          <p>Official Lost &amp; Found Management Portal designed to support students, staff, and campus administration in tracking and returning property safely.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="browse.html">Browse Found Items</a></li>
+            <li><a href="report.html?type=lost">Report Lost Belonging</a></li>
+            <li><a href="report.html?type=found">Hand in Found Item</a></li>
+            <li><a href="login.html">Student Portal Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="forgot-password.html">Password Assistance</a></li>
+            <li><a href="admin-login.html">Administrator Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Campus Security Desk</h4>
+          <p style="margin-bottom: 8px;"><i class="fa-solid fa-location-dot"></i> Central Administration Building, Ground Floor</p>
+          <p style="margin-bottom: 8px;"><i class="fa-solid fa-clock"></i> Mon – Fri: 08:30 AM – 05:00 PM</p>
+          <p><i class="fa-solid fa-envelope"></i> lostfound@campusconnect.edu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 University Lost &amp; Found Portal. All rights reserved.</div>
+        <div>Campus Connect &bull; Student Utility Project</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Portal | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="background-color: #0f172a;">
+
+  <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px;">
+
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 24px;">
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none;">
+        <img src="assets/logo-placeholder.svg" alt="Emblem" style="width: 44px; height: 44px;">
+        <span style="font-size: 20px; font-weight: 700;">Campus Connect</span>
+      </a>
+
+      <p style="color: #94a3b8; font-size: 13px; margin-top: 4px;">
+        Institutional Lost &amp; Found Administrative Gateway
+      </p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card" style="width: 100%; max-width: 440px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
+
+      <!-- Tabs -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border-color);">
+
+        <button
+          id="tabLoginBtn"
+          type="button"
+          style="padding: 14px; font-weight: 600; font-size: 13px; background: #ffffff; border: none; cursor: pointer; border-bottom: 2px solid var(--primary-navy);"
+        >
+          <i class="fa-solid fa-lock"></i> Staff Login
+        </button>
+
+        <button
+          id="tabSetupBtn"
+          type="button"
+          style="padding: 14px; font-weight: 600; font-size: 13px; background: var(--bg-surface-alt); border: none; cursor: pointer; color: var(--text-muted);"
+        >
+          <i class="fa-solid fa-key"></i> Admin Setup
+        </button>
+
+      </div>
+
+      <div class="card-body">
+
+        <div id="adminAlert"></div>
+
+        <!-- ADMIN LOGIN FORM -->
+        <form id="adminLoginForm">
+
+          <div class="form-group">
+            <label for="adminEmail" class="form-label required">
+              Administrator Email
+            </label>
+
+            <input
+              type="email"
+              id="adminEmail"
+              class="form-control"
+              placeholder="admin@university.edu"
+              required
+              autocomplete="username"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="adminPassword" class="form-label required">
+              Password
+            </label>
+
+            <input
+              type="password"
+              id="adminPassword"
+              class="form-control"
+              placeholder="Administrative password"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="adminLoginSubmitBtn"
+            class="btn btn-primary"
+            style="width: 100%; margin-top: 10px;"
+          >
+            <i class="fa-solid fa-shield-halved"></i>
+            Access Management Panel
+          </button>
+
+        </form>
+
+        <!-- ADMIN SETUP FORM -->
+        <form id="adminSetupForm" style="display: none;">
+
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+            Create the initial administrator account using the confidential
+            <code>ADMIN_SETUP_KEY</code> configured in the server environment.
+          </p>
+
+          <!-- Administrator Name -->
+          <div class="form-group">
+            <label for="setupName" class="form-label required">
+              Administrator Name
+            </label>
+
+            <input
+              type="text"
+              id="setupName"
+              class="form-control"
+              placeholder="Security Desk Officer / Dean"
+              minlength="2"
+              maxlength="100"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <!-- Administrator Email -->
+          <div class="form-group">
+            <label for="setupEmail" class="form-label required">
+              Official University Email
+            </label>
+
+            <input
+              type="email"
+              id="setupEmail"
+              class="form-control"
+              placeholder="admin@university.edu"
+              maxlength="254"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <!-- Administrator Password -->
+          <div class="form-group">
+            <label for="setupPassword" class="form-label required">
+              New Password
+            </label>
+
+            <input
+              type="password"
+              id="setupPassword"
+              name="password"
+              class="form-control"
+              placeholder="Minimum 8 characters"
+              minlength="8"
+              maxlength="72"
+              required
+              autocomplete="new-password"
+            >
+
+            <span class="form-text">
+              Use at least 8 characters. Maximum 72 UTF-8 bytes.
+            </span>
+          </div>
+
+          <!-- Administrative Setup Key -->
+          <div class="form-group">
+            <label for="setupKey" class="form-label required">
+              Administrative Setup Key
+            </label>
+
+            <input
+              type="password"
+              id="setupKey"
+              name="setupKey"
+              class="form-control"
+              placeholder="Enter your private setup key"
+              required
+              autocomplete="off"
+            >
+
+            <span class="form-text">
+              Enter the private setup key configured in the server environment.
+            </span>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            id="adminSetupSubmitBtn"
+            class="btn btn-accent"
+            style="width: 100%; margin-top: 10px;"
+          >
+            <i class="fa-solid fa-user-shield"></i>
+            Initialize Admin Account
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer" style="text-align: center; font-size: 13px;">
+        <a href="login.html" style="color: var(--text-muted);">
+          <i class="fa-solid fa-arrow-left"></i>
+          Return to Student Sign In
+        </a>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 24px; color: #64748b; font-size: 12px;">
+      Campus Security Administration &bull; Campus Connect
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/admin-login.js"></script>
+
+</body>
+</html>

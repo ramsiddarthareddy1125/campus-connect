@@ -1,0 +1,173 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fc">
+
+  <title>Student Login | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img
+            src="assets/logo-placeholder.svg"
+            alt="Campus Connect Logo"
+            class="brand-logo"
+          >
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a href="register.html" class="btn btn-outline btn-sm">
+            Create Account
+          </a>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content login-page">
+
+    <div class="container login-container">
+
+      <div class="page-back-wrapper">
+        <a href="index.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Back to Home
+        </a>
+      </div>
+
+      <section class="card login-card">
+
+        <div class="login-card-header">
+
+          <div class="login-icon">
+            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+          </div>
+
+          <span class="login-eyebrow">STUDENT PORTAL</span>
+
+          <h2 class="card-title">Welcome Back</h2>
+
+          <p>
+            Sign in to access your Campus Connect account.
+          </p>
+
+        </div>
+
+        <div class="card-body">
+
+          <div id="loginAlert" aria-live="polite"></div>
+
+          <form id="loginForm">
+
+            <div class="form-group">
+
+              <label for="email" class="form-label required">
+                University Email
+              </label>
+
+              <div class="login-input-wrapper">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="student@university.edu"
+                  required
+                  autocomplete="username"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <div class="login-password-heading">
+                <label for="password" class="form-label required">
+                  Password
+                </label>
+
+                <a href="forgot-password.html">
+                  Forgot password?
+                </a>
+              </div>
+
+              <div class="login-input-wrapper">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                  autocomplete="current-password"
+                >
+              </div>
+
+            </div>
+
+            <button
+              type="submit"
+              id="submitBtn"
+              class="btn btn-primary login-submit-btn"
+            >
+              <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+              Sign In to Account
+            </button>
+
+          </form>
+
+        </div>
+
+        <div class="login-card-footer">
+
+          <p>
+            Don't have an account yet?
+            <a href="register.html">Register as Student</a>
+          </p>
+
+          <div class="login-divider">
+            <span>OR</span>
+          </div>
+
+          <a href="admin-login.html" class="admin-portal-link">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            Administrator Portal Access
+          </a>
+
+        </div>
+
+      </section>
+
+      <p class="login-footer-note">
+        Campus Connect · University Lost &amp; Found Portal
+      </p>
+
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>
+```

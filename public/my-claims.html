@@ -1,0 +1,137 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fc">
+
+  <title>My Claims | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img
+            src="assets/logo-placeholder.svg"
+            alt="Campus Connect Logo"
+            class="brand-logo"
+          >
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="browse.html">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+          <li><a href="my-reports.html">My Reports</a></li>
+          <li><a href="my-claims.html" class="active">My Claims</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content my-claims-page">
+    <div class="container">
+
+      <div class="page-back-wrapper">
+        <a href="student-dashboard.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Back to Dashboard
+        </a>
+      </div>
+
+      <section class="my-claims-header">
+        <div>
+          <span class="my-claims-eyebrow">STUDENT PORTAL</span>
+
+          <h2 class="section-title">
+            My Ownership Claims
+          </h2>
+
+          <p class="section-subtitle">
+            Track administrator reviews, feedback, and the physical handover of your belongings.
+          </p>
+        </div>
+
+        <a href="browse.html" class="btn btn-primary my-claims-browse-btn">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          Browse Items
+        </a>
+      </section>
+
+      <section class="card my-claims-card">
+        <div class="my-claims-card-header">
+          <div>
+            <h3>Claim History</h3>
+            <p>View the progress of your submitted ownership claims.</p>
+          </div>
+
+          <span class="my-claims-card-icon">
+            <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+          </span>
+        </div>
+
+        <div class="card-body my-claims-card-body">
+          <div class="table-responsive">
+            <table class="table my-claims-table">
+              <thead>
+                <tr>
+                  <th scope="col">Claimed Item</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Date Claimed</th>
+                  <th scope="col">My Ownership Proof</th>
+                  <th scope="col">Admin Response</th>
+                  <th scope="col">Claim Status</th>
+                  <th scope="col">Handover Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="myClaimsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+                    <p class="empty-state-text">Loading your claims...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/claims.js"></script>
+
+</body>
+</html>
+```

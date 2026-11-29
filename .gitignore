@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.local
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploaded files
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local admin recovery utility
+reset-admin-password.js

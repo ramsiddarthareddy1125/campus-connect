@@ -1,0 +1,164 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Found Items | Campus Connect</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+
+        <a href="index.html" class="brand">
+          <img src="assets/logo-placeholder.svg" alt="Campus Connect Logo" class="brand-logo">
+
+          <div class="brand-text">
+            <h1>Campus Connect</h1>
+            <span>University Lost &amp; Found Portal</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html" class="active">Browse Items</a></li>
+          <li><a href="report.html">Report Item</a></li>
+
+          <li class="student-only" style="display:none;">
+            <a href="student-dashboard.html">Dashboard</a>
+          </li>
+
+          <li class="student-only" style="display:none;">
+            <a href="my-reports.html">My Reports</a>
+          </li>
+
+          <li class="student-only" style="display:none;">
+            <a href="my-claims.html">My Claims</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions" id="navAuthSection"></div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Back Navigation -->
+      <div class="page-back-wrapper">
+        <a href="index.html" class="page-back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Home
+        </a>
+      </div>
+
+      <!-- Page Header -->
+      <div class="browse-page-header">
+        <h2 class="section-title">
+          Browse Approved Found Items
+        </h2>
+
+        <p class="section-subtitle">
+          Items discovered on campus that have been verified by security administration.
+          If you recognize your property, click to view details and submit a claim.
+        </p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="card browse-filter-card">
+
+        <div class="card-body">
+
+          <form id="filterForm">
+
+            <div class="browse-filter-grid">
+
+              <div class="form-group">
+                <label for="searchInput" class="form-label">
+                  Search Keyword
+                </label>
+
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="form-control"
+                  placeholder="Search item title or description..."
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="categoryFilter" class="form-label">
+                  Category
+                </label>
+
+                <select id="categoryFilter" class="form-control">
+                  <option value="All">All Categories</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Books & Stationery">Books &amp; Stationery</option>
+                  <option value="ID Cards & Keys">ID Cards &amp; Keys</option>
+                  <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                  <option value="Clothing & Accessories">Clothing &amp; Accessories</option>
+                  <option value="Personal Essentials">Personal Essentials</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="locationFilter" class="form-label">
+                  Location
+                </label>
+
+                <input
+                  type="text"
+                  id="locationFilter"
+                  class="form-control"
+                  placeholder="Filter by building / lab..."
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary browse-filter-button">
+                <i class="fa-solid fa-filter"></i>
+                Filter
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      <!-- Items Grid -->
+      <div class="items-grid" id="browseItemsGrid">
+
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <i class="fa-solid fa-spinner fa-spin empty-state-icon"></i>
+
+          <p class="empty-state-text">
+            Loading catalog of items...
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/browse.js"></script>
+
+</body>
+</html>
+```
