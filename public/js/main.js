@@ -157,6 +157,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+
+// Escape database values before inserting them into homepage HTML.
+function escapeHomepageHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
 // Load Homepage Stats & Showcase
 async function loadHomepageData() {
 
@@ -210,18 +222,38 @@ async function loadHomepageData() {
           return;
         }
 
-        recentContainer.innerHTML = data.recentItems.map(item => `
+        const currentUser = getCurrentUser();
+        const canManagePhotos = Boolean(
+          getAuthToken() && currentUser && currentUser.role === 'admin'
+        );
+
+        recentContainer.innerHTML = data.recentItems.map(item => {
+          const itemId = escapeHomepageHTML(item._id);
+          const itemName = escapeHomepageHTML(item.itemName);
+          const imageUrl = typeof item.image === 'string' ? item.image.trim() : '';
+
+          return `
           <div class="item-card">
 
-            ${
-              item.image
-                ? `<img src="${item.image}"
-                        alt="${item.itemName}"
-                        class="item-card-image">`
-                : `<div class="item-card-image">
-                     <i class="fa-solid fa-box"></i>
-                   </div>`
-            }
+            <div class="item-photo-wrap" style="position:relative;">
+              ${
+                imageUrl
+                  ? `<img src="${escapeHomepageHTML(imageUrl)}"
+                          alt="${itemName}"
+                          class="item-card-image">`
+                  : `<div class="item-card-image">
+                       <i class="fa-solid fa-box" aria-hidden="true"></i>
+                     </div>`
+              }
+              ${canManagePhotos ? `
+                <button type="button"
+                        class="btn btn-primary btn-sm"
+                        data-action="home-upload-photo"
+                        data-id="${itemId}"
+                        style="position:absolute;right:10px;bottom:10px;z-index:2;">
+                  <i class="fa-solid fa-camera"></i> Add / Replace Photo
+                </button>` : ''}
+            </div>
 
             <div class="item-card-body">
 
@@ -266,9 +298,11 @@ async function loadHomepageData() {
             </div>
 
           </div>
-        `).join('');
+        `;
+        }).join('');
 
-        // Replace unavailable legacy upload files with a neutral placeholder.
+        // Old /uploads paths may no longer exist after a Render deployment.
+        // Show a placeholder until an administrator replaces the image with a Cloudinary upload.
         recentContainer.querySelectorAll('img.item-card-image').forEach(image => {
           image.addEventListener('error', () => {
             const placeholder = document.createElement('div');
@@ -282,6 +316,61 @@ async function loadHomepageData() {
             image.replaceWith(placeholder);
           }, { once: true });
         });
+
+        if (canManagePhotos && !recentContainer.dataset.photoUploadHandlerAttached) {
+          recentContainer.dataset.photoUploadHandlerAttached = 'true';
+          recentContainer.addEventListener('click', async (event) => {
+            const button = event.target.closest('[data-action="home-upload-photo"]');
+            if (!button) return;
+
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/jpeg,image/png,image/webp';
+
+            input.addEventListener('change', async () => {
+              const file = input.files && input.files[0];
+              if (!file) return;
+
+              if (file.size > 5 * 1024 * 1024) {
+                alert('Image size cannot exceed 5 MB.');
+                return;
+              }
+
+              const formData = new FormData();
+              formData.append('image', file);
+              button.disabled = true;
+              button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading...';
+
+              try {
+                const response = await fetch(
+                  `/api/items/${encodeURIComponent(button.dataset.id)}/image`,
+                  {
+                    method: 'PUT',
+                    headers: {
+                      Authorization: `Bearer ${getAuthToken()}`
+                    },
+                    body: formData
+                  }
+                );
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                  throw new Error(result.message || 'Photo upload failed.');
+                }
+
+                alert('Photo uploaded successfully. The homepage will refresh now.');
+                await loadHomepageData();
+              } catch (error) {
+                console.error('Homepage photo upload failed:', error);
+                alert(error.message || 'Unable to upload this photo.');
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-camera"></i> Add / Replace Photo';
+              }
+            }, { once: true });
+
+            input.click();
+          });
+        }
 
       }
     }
