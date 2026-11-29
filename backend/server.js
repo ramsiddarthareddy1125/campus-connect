@@ -4,7 +4,6 @@ dotenv.config();
 
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
 
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
@@ -16,10 +15,6 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const PUBLIC_DIRECTORY = path.join(__dirname, '../public');
-const UPLOADS_DIRECTORY = path.join(PUBLIC_DIRECTORY, 'uploads');
-
-// Ensure upload directory exists before accepting requests.
-fs.mkdirSync(UPLOADS_DIRECTORY, { recursive: true });
 
 
 // --------------------------------------------------
@@ -50,9 +45,10 @@ app.use(
           'https://cdnjs.cloudflare.com'
         ],
 
-        // Only local images and browser-generated image data.
+        // Local images plus Cloudinary-hosted item photos.
         imgSrc: [
           "'self'",
+          'https://res.cloudinary.com',
           'data:',
           'blob:'
         ],
@@ -184,15 +180,8 @@ app.use(
   })
 );
 
-// Explicit uploads route.
-app.use(
-  '/uploads',
-  express.static(UPLOADS_DIRECTORY, {
-    dotfiles: 'deny',
-    index: false,
-    maxAge: '1d'
-  })
-);
+// Legacy uploads route retained for static assets already committed under
+// public/uploads. New user-uploaded item photos are stored on Cloudinary.
 
 
 // --------------------------------------------------
