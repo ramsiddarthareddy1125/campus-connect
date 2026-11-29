@@ -268,6 +268,21 @@ async function loadHomepageData() {
           </div>
         `).join('');
 
+        // Replace unavailable legacy upload files with a neutral placeholder.
+        recentContainer.querySelectorAll('img.item-card-image').forEach(image => {
+          image.addEventListener('error', () => {
+            const placeholder = document.createElement('div');
+            placeholder.className = 'item-card-image';
+
+            const icon = document.createElement('i');
+            icon.className = 'fa-solid fa-box';
+            icon.setAttribute('aria-hidden', 'true');
+
+            placeholder.appendChild(icon);
+            image.replaceWith(placeholder);
+          }, { once: true });
+        });
+
       }
     }
 
