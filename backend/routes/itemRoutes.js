@@ -3,7 +3,6 @@ const express = require('express');
 const router = express.Router();
 
 const multer = require('multer');
-const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
@@ -11,7 +10,6 @@ const mongoose = require('mongoose');
 const Item = require('../models/Item');
 const authMiddleware = require('../middleware/authMiddleware');
 
-const UPLOAD_DIRECTORY = path.join(__dirname, '../../public/uploads');
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const ALLOWED_CATEGORIES = [
@@ -38,11 +36,10 @@ const escapeRegex = (value) => {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 };
 
-// Remove an uploaded file if a request fails.
+// Disk cleanup is retained for backward compatibility with any
+// middleware that may still provide a disk-backed file object.
 const removeUploadedFile = async (file) => {
-  if (!file || !file.path) {
-    return;
-  }
+  if (!file || !file.path) return;
 
   try {
     await fs.promises.unlink(file.path);
@@ -53,66 +50,60 @@ const removeUploadedFile = async (file) => {
   }
 };
 
-// Verify the actual file signature instead of trusting MIME type.
-const hasValidImageSignature = async (filePath, mimeType) => {
-  const handle = await fs.promises.open(filePath, 'r');
+// Persist the validated in-memory image to Cloudinary.
+// Cloudinary credentials are optional at startup, but required when a user
+// uploads an image. Text-only reports can still be submitted.
+const uploadImageToCloudinary = (file) => {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.buffer) return resolve(null);
 
-  try {
-    const buffer = Buffer.alloc(12);
-    const { bytesRead } = await handle.read(buffer, 0, 12, 0);
-    const header = buffer.subarray(0, bytesRead);
+    const cloudinary = require('cloudinary').v2;
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'campus-connect/items',
+        resource_type: 'image',
+        allowed_formats: ['jpg', 'jpeg', 'png', 'webp']
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result.secure_url);
+      }
+    );
 
-    if (mimeType === 'image/jpeg' || mimeType === 'image/jpg') {
-      return (
-        header.length >= 3 &&
-        header[0] === 0xff &&
-        header[1] === 0xd8 &&
-        header[2] === 0xff
-      );
-    }
+    stream.end(file.buffer);
+  });
+};
 
-    if (mimeType === 'image/png') {
-      return (
-        header.length >= 8 &&
-        header.subarray(0, 8).equals(
-          Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
-        )
-      );
-    }
+// Verify actual image bytes instead of trusting the browser MIME type.
+const hasValidImageBuffer = (buffer, mimeType) => {
+  if (!Buffer.isBuffer(buffer)) return false;
+  const header = buffer.subarray(0, 12);
 
-    if (mimeType === 'image/webp') {
-      return (
-        header.length >= 12 &&
-        header.toString('ascii', 0, 4) === 'RIFF' &&
-        header.toString('ascii', 8, 12) === 'WEBP'
-      );
-    }
-
-    return false;
-  } finally {
-    await handle.close();
+  if (mimeType === 'image/jpeg' || mimeType === 'image/jpg') {
+    return header.length >= 3 &&
+      header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
   }
+
+  if (mimeType === 'image/png') {
+    return header.length >= 8 &&
+      header.subarray(0, 8).equals(
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+      );
+  }
+
+  if (mimeType === 'image/webp') {
+    return header.length >= 12 &&
+      header.toString('ascii', 0, 4) === 'RIFF' &&
+      header.toString('ascii', 8, 12) === 'WEBP';
+  }
+
+  return false;
 };
 
 
-// Configure Multer storage.
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    fs.mkdir(UPLOAD_DIRECTORY, { recursive: true }, (error) => {
-      cb(error, UPLOAD_DIRECTORY);
-    });
-  },
-
-  filename: function (req, file, cb) {
-    const extension = ALLOWED_MIME_TYPES[file.mimetype];
-
-    if (!extension) {
-      return cb(new Error('Unsupported image format.'));
-    }
-
-    cb(null, `item-${crypto.randomUUID()}.${extension}`);
-  }
-});
+// Store images in memory first. This avoids relying on Render's
+// ephemeral filesystem and lets us persist uploads to Cloudinary.
+const storage = multer.memoryStorage();
 
 // Check the declared MIME type as an initial filter.
 // The actual file signature is checked after upload.
@@ -292,8 +283,8 @@ router.post(
 
       // Verify actual uploaded file contents.
       if (req.file) {
-        const validSignature = await hasValidImageSignature(
-          req.file.path,
+        const validSignature = hasValidImageBuffer(
+          req.file.buffer,
           req.file.mimetype
         );
 
@@ -307,9 +298,19 @@ router.post(
         }
       }
 
-      const imagePath = req.file
-        ? `/uploads/${req.file.filename}`
-        : null;
+      let imagePath = null;
+
+      if (req.file) {
+        try {
+          imagePath = await uploadImageToCloudinary(req.file);
+        } catch (uploadError) {
+          console.error('Cloudinary image upload failed:', uploadError.message);
+          return res.status(502).json({
+            success: false,
+            message: 'Image storage is temporarily unavailable. Please try again later.'
+          });
+        }
+      }
 
       const item = await Item.create({
         itemName: cleanItemName,
