@@ -250,7 +250,7 @@ router.post(
 
       if (dateReported !== undefined && dateReported !== '') {
         if (typeof dateReported !== 'string' || isNaN(Date.parse(dateReported))) {
-            return res.status(400).json({
+          return res.status(400).json({
             success: false,
             message: 'Please provide a valid report date.'
           });
@@ -259,7 +259,7 @@ router.post(
         reportedDate = new Date(dateReported);
 
         if (reportedDate > new Date()) {
-            return res.status(400).json({
+          return res.status(400).json({
             success: false,
             message: 'Report date cannot be in the future.'
           });
@@ -274,7 +274,7 @@ router.post(
         );
 
         if (!validSignature) {
-            return res.status(400).json({
+          return res.status(400).json({
             success: false,
             message: 'The uploaded file is not a valid JPEG, PNG, or WebP image.'
           });
