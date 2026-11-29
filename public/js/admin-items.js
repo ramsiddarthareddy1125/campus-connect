@@ -45,6 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Let administrators replace legacy or missing photos with persistent Cloudinary uploads.
+  tbody.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action="upload-photo"]');
+    if (!button) return;
+    chooseAndUploadItemPhoto(button.dataset.id);
+  });
+
   if (approveBtn) {
     approveBtn.addEventListener('click', () => {
       updateReportStatus('approved');
@@ -172,6 +179,14 @@ async function loadAdminReports() {
               data-id="${id}">
               <i class="fa-solid fa-sliders"></i> Review
             </button>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-action="upload-photo"
+              data-id="${id}"
+              style="margin-top:6px;">
+              <i class="fa-solid fa-camera"></i> Add / Replace Photo
+            </button>
           </td>
         </tr>
       `;
@@ -188,6 +203,56 @@ async function loadAdminReports() {
       </tr>
     `;
   }
+}
+
+
+async function chooseAndUploadItemPhoto(itemId) {
+  const item = adminReportsMap.get(itemId);
+  if (!item) return;
+
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/jpeg,image/png,image/webp';
+
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size cannot exceed 5 MB.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const response = await fetch(
+        `/api/items/${encodeURIComponent(itemId)}/image`,
+        {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`
+          },
+          body: formData
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Photo upload failed.');
+      }
+
+      alert(`Photo saved for "${item.itemName}". The homepage will now use the permanent image.`);
+      await loadAdminReports();
+    } catch (error) {
+      console.error('Item photo upload failed:', error);
+      alert(error.message || 'Unable to upload this photo. Please try again.');
+    }
+  }, { once: true });
+
+  input.click();
 }
 
 function openReviewModal(item) {
